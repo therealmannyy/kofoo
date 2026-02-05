@@ -1,0 +1,114 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: 'Lora', serif;
+  overflow: hidden;
+  color: #ecfdf5;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.card {
+  max-width: 820px;
+  animation: fadeIn 1.5s ease;
+}
+
+h1, h2 {
+  font-family: 'Libre Baskerville', serif;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+button, a.btn {
+  margin-top: 1.2rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  border: none;
+  background: #34d399;
+  color: #022c22;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover, a.btn:hover {
+  background: #6ee7b7;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  width: 14px;
+  height: 14px;
+  background: #34d399;
+  transform: rotate(45deg);
+  animation: float 10s linear infinite;
+  opacity: 0.7;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #34d399;
+  border-radius: 50%;
+}
+
+.heart::before { left: -7px; }
+.heart::after { top: -7px; }
+
+.images-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.images-row img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+/* Page-specific backgrounds */
+body.index { background: linear-gradient(160deg, #04673e, #38b2ac); }
+body.journey { background: linear-gradient(160deg, #04673e, #fcd5ce); }
+body.question { background: linear-gradient(160deg, #04673e, #a78bfa); }
+body.yes { background: linear-gradient(160deg, #04673e, #fef9c3); }
+body.thanks { background: linear-gradient(160deg, #04673e, #fca5a5); }
+
+@keyframes float {
+  to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
